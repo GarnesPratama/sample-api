@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# API Testing Sandbox
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web tool berbasis React + TypeScript untuk cek response API dan masalah CORS langsung dari browser, tanpa perlu buka Postman.
 
-Currently, two official plugins are available:
+## Fitur
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Support method `GET`, `POST`, `PUT`, dan `DELETE`.
+- Field body otomatis muncul hanya untuk `POST` dan `PUT`.
+- Body request bisa ditulis bebas dalam format JSON.
+- Custom header bisa ditambahkan per baris.
+- Preview request menampilkan headers dan body yang akan dikirim.
+- Response API langsung ditampilkan dengan status code dan body yang sudah dirapikan kalau berbentuk JSON.
 
-## React Compiler
+## Cara Pakai
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install dependency:
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Jalankan development server:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+Build untuk production:
+
+```bash
+npm run build
+```
+
+Preview hasil build:
+
+```bash
+npm run preview
+```
+
+## Format Custom Header
+
+Isi header dengan format `Nama-Header: value`, satu header per baris.
+
+Contoh:
+
+```txt
+Authorization: Bearer your-token
+X-Requested-With: api-login-sandbox
+X-Custom-Header: demo
+```
+
+## Format Body JSON
+
+Untuk method `POST` dan `PUT`, body bisa disesuaikan sesuai kebutuhan endpoint.
+
+Contoh login:
+
+```json
+{
+  "username": "demo@example.com",
+  "password": "password123"
+}
+```
+
+Contoh update data:
+
+```json
+{
+  "name": "Budi",
+  "role": "admin",
+  "active": true
+}
+```
+
+## Catatan
+
+- `GET` dan `DELETE` tidak mengirim body.
+- `POST` dan `PUT` otomatis menambahkan `Content-Type: application/json`.
+- Jika request ke backend lokal gagal karena CORS, atur CORS di backend agar origin dari Vite dev server diizinkan.
+
+## Tech Stack
+
+- React
+- TypeScript
+- Vite
+- CSS custom
