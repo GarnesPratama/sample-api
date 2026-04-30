@@ -148,139 +148,122 @@ function App() {
     <main className="app-shell">
       <section className="intro-card">
         <p className="eyebrow">API Testing Sandbox</p>
-        <h1>Sample API</h1>
-        {/* <p className="intro-copy">
-          Ubah URL API, isi kredensial, lalu kirim request dan lihat response
-          langsung di halaman ini.
-        </p> */}
+        <h1>Sample API Testing</h1>
 
-        <div className="tips-grid">
-          <article className="tip-card">
-            <span className="tip-label">Default endpoint</span>
-            <strong>Local auth endpoint</strong>
-            <p>Default ke `localhost` biar cocok buat ngetes backend kamu.</p>
-          </article>
-          <article className="tip-card">
-            <span className="tip-label">Payload JSON</span>
-            <strong>Username + password</strong>
-            <p>Tinggal ubah kalau backend kamu pakai nama field lain.</p>
-          </article>
-        </div>
-      </section>
-
-      <section className="workspace-card">
-        <form className="login-form" onSubmit={handleSubmit}>
-          <div className="field-group field-group-wide">
-            <label htmlFor="endpoint">API endpoint</label>
-            <input
-              id="endpoint"
-              name="endpoint"
-              type="url"
-              value={endpoint}
-              onChange={(event) => setEndpoint(event.target.value)}
-              placeholder="input your URL"
-              required
-            />
-          </div>
-
-          <div className="field-row">
-            <div className="field-group">
-              <label htmlFor="method">Method</label>
-              <select
-                id="method"
-                name="method"
-                value={method}
-                onChange={(event) => setMethod(event.target.value as HttpMethod)}
-              >
-                <option value="GET">GET</option>
-                <option value="POST">POST</option>
-                <option value="PUT">PUT</option>
-                <option value="DELETE">DELETE</option>
-              </select>
-            </div>
-
-            {canSendBody && (
-              <div className="field-group">
-                <label htmlFor="bodyFormat">Body format</label>
-                <input id="bodyFormat" name="bodyFormat" type="text" value="JSON" readOnly />
-              </div>
-            )}
-          </div>
-
-          {canSendBody && (
+        <section className="workspace-card">
+          <form className="login-form" onSubmit={handleSubmit}>
             <div className="field-group field-group-wide">
-              <label htmlFor="requestBody">Custom field / JSON body</label>
-              <textarea
-                id="requestBody"
-                name="requestBody"
-                value={body}
-                onChange={(event) => setBody(event.target.value)}
-                placeholder={'{\n  "username": "demo@example.com",\n  "password": "password123"\n}'}
-                rows={8}
+              <label htmlFor="endpoint">API endpoint</label>
+              <input
+                id="endpoint"
+                name="endpoint"
+                type="url"
+                value={endpoint}
+                onChange={(event) => setEndpoint(event.target.value)}
+                placeholder="input your URL"
+                required
               />
             </div>
-          )}
 
-          <div className="field-group field-group-wide">
-            <label htmlFor="customHeaders">Custom header</label>
-            <textarea
-              id="customHeaders"
-              name="customHeaders"
-              value={customHeaders}
-              onChange={(event) => setCustomHeaders(event.target.value)}
-              placeholder="Authorization: Bearer token&#10;X-Custom-Header: value"
-              rows={4}
-            />
-          </div>
+            <div className="field-row">
+              <div className="field-group">
+                <label htmlFor="method">Method</label>
+                <select
+                  id="method"
+                  name="method"
+                  value={method}
+                  onChange={(event) => setMethod(event.target.value as HttpMethod)}
+                >
+                  <option value="GET">GET</option>
+                  <option value="POST">POST</option>
+                  <option value="PUT">PUT</option>
+                  <option value="DELETE">DELETE</option>
+                </select>
+              </div>
 
-          <div className="actions">
-            <button className="primary-button" type="submit" disabled={loading}>
-              {loading ? 'Sending request...' : 'Test API'}
-            </button>
-            <button
-              className="secondary-button"
-              type="button"
-              onClick={handleReset}
-              disabled={loading}
-            >
-              Reset
-            </button>
-          </div>
-        </form>
-
-        <div className="response-panel">
-          <div className="panel-block">
-            <div className="panel-heading">
-              <h2>Request</h2>
-              <span className="badge badge-neutral">{method}</span>
-            </div>
-            <pre>{`Headers:\n${headerPreviewError || requestHeaders}\n\nBody:\n${canSendBody ? bodyPreviewError || requestBody : 'Tidak dikirim untuk method ini'
-              }`}</pre>
-          </div>
-
-          <div className="panel-block">
-            <div className="panel-heading">
-              <h2>Response</h2>
-              {result ? (
-                <span className={`badge ${result.ok ? 'badge-success' : 'badge-error'}`}>
-                  {result.status} {result.statusText}
-                </span>
-              ) : (
-                <span className="badge badge-neutral">Belum ada hasil</span>
+              {canSendBody && (
+                <div className="field-group">
+                  <label htmlFor="bodyFormat">Body format</label>
+                  <input id="bodyFormat" name="bodyFormat" type="text" value="JSON" readOnly />
+                </div>
               )}
             </div>
 
-            {error ? (
-              <div className="status-message status-error">{error}</div>
-            ) : result ? (
-              <pre>{result.body}</pre>
-            ) : (
-              <div className="status-message">
-                Submit form untuk lihat hasil response dari API login.
+            {canSendBody && (
+              <div className="field-group field-group-wide">
+                <label htmlFor="requestBody">Custom field / JSON body</label>
+                <textarea
+                  id="requestBody"
+                  name="requestBody"
+                  value={body}
+                  onChange={(event) => setBody(event.target.value)}
+                  placeholder={'{\n  "username": "demo@example.com",\n  "password": "password123"\n}'}
+                  rows={8}
+                />
               </div>
             )}
+
+            <div className="field-group field-group-wide">
+              <label htmlFor="customHeaders">Custom header</label>
+              <textarea
+                id="customHeaders"
+                name="customHeaders"
+                value={customHeaders}
+                onChange={(event) => setCustomHeaders(event.target.value)}
+                placeholder="Authorization: Bearer token&#10;X-Custom-Header: value"
+                rows={4}
+              />
+            </div>
+
+            <div className="actions">
+              <button className="primary-button" type="submit" disabled={loading}>
+                {loading ? 'Sending request...' : 'Test API'}
+              </button>
+              <button
+                className="secondary-button"
+                type="button"
+                onClick={handleReset}
+                disabled={loading}
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <div className="response-panel">
+            <div className="panel-block">
+              <div className="panel-heading">
+                <h2>Request</h2>
+                <span className="badge badge-neutral">{method}</span>
+              </div>
+              <pre>{`Headers:\n${headerPreviewError || requestHeaders}\n\nBody:\n${canSendBody ? bodyPreviewError || requestBody : 'Tidak dikirim untuk method ini'
+                }`}</pre>
+            </div>
+
+            <div className="panel-block">
+              <div className="panel-heading">
+                <h2>Response</h2>
+                {result ? (
+                  <span className={`badge ${result.ok ? 'badge-success' : 'badge-error'}`}>
+                    {result.status} {result.statusText}
+                  </span>
+                ) : (
+                  <span className="badge badge-neutral">Belum ada hasil</span>
+                )}
+              </div>
+
+              {error ? (
+                <div className="status-message status-error">{error}</div>
+              ) : result ? (
+                <pre>{result.body}</pre>
+              ) : (
+                <div className="status-message">
+                  Submit form untuk lihat hasil response dari API.
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        </section>
       </section>
     </main>
   )
